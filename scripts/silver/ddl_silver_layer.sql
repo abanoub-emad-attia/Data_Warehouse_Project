@@ -44,7 +44,7 @@ CREATE TABLE silver.crm_cust_info
 	cst_key             NVARCHAR(50),
 	cst_firstname       NVARCHAR(100),
 	cst_lastname        NVARCHAR(100),
-	cst_matrial_status  NVARCHAR(50),
+	cst_marital_status  NVARCHAR(50),
 	cst_gndr            NVARCHAR(50),
 	cst_create_date     DATE,
 	dwh_create_date DATETIME2 DEFAULT GETDATE()
@@ -102,20 +102,17 @@ IF OBJECT_ID('silver.crm_sales_details', 'U') IS NOT NULL
 
 GO
 
-CREATE TABLE silver.crm_sales_details
-(
-	sal_id              INT,
-	sal_key             NVARCHAR(50),
-	sal_cust_id         INT,
-	sal_prd_id          INT,
-	sal_quantity        INT,
-	sal_unit_price      DECIMAL(10, 2),
-	sal_total_amount    DECIMAL(10, 2),
-	sal_discount        DECIMAL(10, 2),
-	sal_net_amount      DECIMAL(10, 2),
-	sal_date            DATE,
-	sal_create_date     DATE,
-	dwh_create_date DATETIME2 DEFAULT GETDATE()
+CREATE TABLE silver.crm_sales_details (
+		sls_ord_num NVARCHAR(50),
+		sls_prd_key NVARCHAR(50),
+		sls_cust_id INT,
+		sls_order_dt DATE,
+		sls_ship_dt DATE,
+		sls_due_dt DATE,
+		sls_sales INT,
+		sls_quantity INT,
+		sls_price INT,
+		dwh_create_date DATETIME2 DEFAULT GETDATE()
 
 );
 
@@ -141,20 +138,10 @@ GO
 
 CREATE TABLE silver.erp_cust_az12
 (
-	cst_id              INT,
-	cst_code            NVARCHAR(50),
-	cst_name            NVARCHAR(200),
-	cst_type            NVARCHAR(50),
-	cst_industry        NVARCHAR(100),
-	cst_country         NVARCHAR(50),
-	cst_region          NVARCHAR(50),
-	cst_payment_terms   NVARCHAR(50),
-	cst_credit_limit    DECIMAL(12, 2),
-	cst_status          NVARCHAR(50),
-	cst_create_date     DATE,
-	cst_update_date     DATE,
-	dwh_create_date DATETIME2 DEFAULT GETDATE()
-
+	cid                 NVARCHAR(50),
+	bdate               DATE,
+	gen                 NVARCHAR(50),
+	dwh_create_date     DATETIME2 DEFAULT GETDATE()
 );
 
 GO
@@ -179,21 +166,9 @@ GO
 
 CREATE TABLE silver.erp_loc_a101
 (
-	loc_id              INT,
-	loc_code            NVARCHAR(50),
-	loc_name            NVARCHAR(200),
-	loc_type            NVARCHAR(50),
-	loc_country         NVARCHAR(50),
-	loc_state_province  NVARCHAR(50),
-	loc_city            NVARCHAR(100),
-	loc_address         NVARCHAR(200),
-	loc_capacity        INT,
-	loc_manager         NVARCHAR(100),
-	loc_status          NVARCHAR(50),
-	loc_create_date     DATE,
-	loc_update_date     DATE,
-	dwh_create_date DATETIME2 DEFAULT GETDATE()
-
+	cid                 NVARCHAR(50),
+	cntry               NVARCHAR(50),
+	dwh_create_date     DATETIME2 DEFAULT GETDATE()
 );
 
 GO
@@ -218,19 +193,11 @@ GO
 
 CREATE TABLE silver.erp_px_cat_g1v2
 (
-	px_cat_id           INT,
-	px_cat_code         NVARCHAR(50),
-	px_cat_name         NVARCHAR(200),
-	px_cat_level        INT,
-	px_cat_parent_id    INT,
-	px_cat_description  NVARCHAR(500),
-	px_cat_discount     DECIMAL(5, 2),
-	px_cat_margin       DECIMAL(5, 2),
-	px_cat_status       NVARCHAR(50),
-	px_cat_create_date  DATE,
-	px_cat_update_date  DATE,
-	dwh_create_date DATETIME2 DEFAULT GETDATE()
-
+	id                  NVARCHAR(50),
+	cat                 NVARCHAR(50),
+	subcat              NVARCHAR(50),
+	maintenance         NVARCHAR(50),
+	dwh_create_date     DATETIME2 DEFAULT GETDATE()
 );
 
 GO

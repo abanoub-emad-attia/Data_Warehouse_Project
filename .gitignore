@@ -1,0 +1,14 @@
+# Draw.io backup files
+*.bkp
+.$*
+
+# OS generated files
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# SQL Server / SSMS / IDE files
+*.suo
+*.user
+.vscode/
+.idea/

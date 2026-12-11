@@ -44,7 +44,7 @@ WHERE cst_key != TRIM(cst_key)
    OR cst_lastname != TRIM(cst_lastname);
 
 -- Data Standardization & Consistency
-SELECT DISTINCT cst_matrial_status
+SELECT DISTINCT cst_marital_status
 FROM silver.crm_cust_info;
 
 SELECT DISTINCT cst_gndr

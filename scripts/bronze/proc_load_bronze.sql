@@ -7,6 +7,9 @@
 --   - 3 ERP tables (Customer AZ12, Location A101, Price Category G1V2)
 -- ============================================================================
 
+USE DataWarehouse;
+GO
+
 CREATE OR ALTER PROCEDURE bronze.load_bronze
 AS
 BEGIN
@@ -145,6 +148,7 @@ BEGIN TRY
 
 	PRINT('============================================================================');
 	PRINT('TABLE 4: LOADING ERP CUSTOMER AZ12');
+	PRINT('============================================================================');
 
 
 	SET @start_time = GETDATE();
@@ -188,7 +192,7 @@ BEGIN TRY
 
 	PRINT('INSERTING DATA INTO : bronze.erp_loc_a101');
 	BULK INSERT bronze.erp_loc_a101
-	FROM 'C:\Users\Abanoub\Desktop\Data_Warehouse_Project\datasets\source_erp\loc_a101.csv'
+	FROM 'C:\Users\Abanoub\Desktop\Data_Warehouse_Project\datasets\source_erp\LOC_A101.csv'
 	WITH
 	(
 		FIRSTROW = 2,
@@ -202,39 +206,12 @@ BEGIN TRY
 	SET @end_time = GETDATE();
 	PRINT('LOAD DURATION : ' + CAST(DATEDIFF(SECOND, @start_time, @end_time) AS NVARCHAR) + ' seconds');
 	PRINT('');
-	-- Purpose: Load price category hierarchy from ERP source system (G1V2 module)
-	-- Source File: px_cat_g1v2.csv
-	-- Target Table: bronze.erp_px_cat_g1v2 (bronze/raw layer)
-
-	SET @start_time = GETDATE()
-
-	PRINT 'TRUNCATING TABLE : bronze.erp_px_cat_g1v2'
-	-- Step 1: Clear existing data
-	TRUNCATE TABLE bronze.erp_px_cat_g1v2 ;
-
-
-	PRINT 'INSERT DATA INTO : bronze.erp_px_cat_g1v2'
-	-- Step 2: Bulk insert ERP price category data
-	BULK INSERT bronze.erp_px_cat_g1v2
-	FROM 'C:\Users\Abanoub\Desktop\Data_Warehouse_Project\datasets\source_erp\px_cat_g1v2.csv'
-	WITH (
-		FIRSTROW = 2,
-		FIELDTERMINATOR = ',',
-		TABLOCK 
-	);
-
-	-- Step 3: Verify row count
-	SELECT count(*) FROM bronze.erp_px_cat_g1v2;
-
-	SET @end_time = GETDATE();
-	PRINT('LOAD DURATION : ' + CAST(DATEDIFF(SECOND, @start_time, @end_time) AS NVARCHAR) + ' seconds');
-	PRINT('');
 
 	-- ============================================================================
 	-- SECTION 6: ERP PRICE CATEGORY G1V2 LOAD
 	-- ============================================================================
 	-- Purpose: Load price category hierarchy from ERP source system (G1V2 module)
-	-- Source File: px_cat_g1v2.csv
+	-- Source File: PX_CAT_G1V2.csv
 	-- Target Table: bronze.erp_px_cat_g1v2 (bronze/raw layer)
 	-- ============================================================================
 
@@ -249,7 +226,7 @@ BEGIN TRY
 
 	PRINT('INSERTING DATA INTO : bronze.erp_px_cat_g1v2');
 	BULK INSERT bronze.erp_px_cat_g1v2
-	FROM 'C:\Users\Abanoub\Desktop\Data_Warehouse_Project\datasets\source_erp\px_cat_g1v2.csv'
+	FROM 'C:\Users\Abanoub\Desktop\Data_Warehouse_Project\datasets\source_erp\PX_CAT_G1V2.csv'
 	WITH
 	(
 		FIRSTROW = 2,
